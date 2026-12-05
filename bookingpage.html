@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="content">
+        <div id="movie">
+            <img src="film.png" alt="empty movie poster" id="poster">
+            <div id="info">
+                <h2 id="title">PlaceHolder</h2>
+                <p id="description">Movie Description</p>
+            </div>
+        </div>
+
+        <div class="timeGrid">
+            <div class="time">11:05</div>
+            <div class="time">12:30</div>
+        </div>
+
+        <div id="seating">
+            <div id="screen">SCREEN</div>
+            
+            <div id="seat-grid"></div>
+
+            <div id="legend">
+                <span><button class="seat" disabled><img src="singleplayer.png" alt=""></button>Available</span>
+                <span><button class="seat selected" disabled><img src="singleplayer.png" alt=""></button>Selected</span>
+                <span><button class="seat taken" disabled><img src="singleplayer.png" alt=""></button>Taken</span>
+            </div>
+
+            <p id="summary">Selected seats: <span id="selected-list">none</span>
+             <button id="bookButton">Book Seats</button></p>
+        </div>
+
+
+    </div>
+
+    <!-- Popup for booking confirmation / errors -->
+    <dialog id="popup">
+        <h3 id="popupTitle"></h3>
+        <p id="popupMessage"></p>
+        <button id="popupClose">OK</button>
+    </dialog>
+
+    <script src="booking.js"></script>
+</body>
+
+</html>
