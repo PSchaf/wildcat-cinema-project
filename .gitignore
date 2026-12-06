@@ -1,0 +1,5 @@
+# Installed npm packages (recreate with: npm install)
+node_modules/
+
+# macOS folder settings files
+.DS_Store

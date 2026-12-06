@@ -2,6 +2,9 @@ const ROWS = ["A", "B", "C", "D", "E", "F", "G", "H"];
 const SEATS_PER_ROW = 10;
 const AISLE_AFTER = 5;
 
+/*
+Might be useful for later
+
 
 // Returns a random list of seat IDs (like "C4") to mark as taken.
 // maxFraction = the most seats that can be taken, e.g. 0.5 = up to half the theater.
@@ -23,6 +26,7 @@ function randomTakenSeats(maxFraction) {
 
     return allSeats.slice(0, count);
 }
+*/
 
 const bookButton = document.getElementById("bookButton");
 
@@ -36,30 +40,49 @@ function toggleSeat(seat, seatId) {
     }
 
     selectedList.textContent = selectedSeats.length > 0 ? selectedSeats.join(", ") : "none";
-    if(selectedSeats.length == 0){
+    if (selectedSeats.length == 0) {
         bookButton.style.visibility = "hidden";
-    }else{
+    } else {
         bookButton.style.visibility = "visible";
     }
 }
 
-const timeSeatMap = new Map();
-let selectedTime = null;
+let currentMovie = null;
+let selectedShowtime = null;
 
-function loadSeats() {
-    const times = document.querySelectorAll(".time");
+async function loadMovie(movieId) {
+    const res = await fetch("/booking/movie/" + movieId);
+    currentMovie = await res.json();
 
-    times.forEach((time) => {
-        timeSeatMap.set(time, randomTakenSeats(0.3));
+    document.getElementById("title").textContent = currentMovie.title;
+    document.getElementById("description").textContent = currentMovie.description;
+    document.getElementById("poster").src = currentMovie.image || "film.png"; // placeholder if no poster
 
-        time.addEventListener("click", function () {
-            times.forEach((t) => t.classList.remove("active"));
-            time.classList.add("active");
-            selectedTime = time.textContent;
-            renderSeats(timeSeatMap.get(time));
+    const timeGrid = document.querySelector(".timeGrid");
+    timeGrid.innerHTML = "";
+
+    currentMovie.showtimes.forEach((showtime) => {
+        const btn = document.createElement("div");
+        btn.className = "time";
+        btn.textContent = new Date(showtime.datetime)
+            .toLocaleString([], { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+
+        btn.addEventListener("click", () => {
+            document.querySelectorAll(".time").forEach((t) => t.classList.remove("active"));
+            btn.classList.add("active");
+            selectedShowtime = showtime;
+            renderSeats(showtime.takenSeats);
         });
+
+        timeGrid.appendChild(btn);
     });
+
+    renderSeats([]);
 }
+
+const movieId = new URLSearchParams(window.location.search).get("movie");
+loadMovie(movieId);
+
 
 const selectedSeats = [];
 
@@ -110,11 +133,9 @@ function renderSeats(takenSeats) {
     }
 }
 
-loadSeats();
 renderSeats([]);
 
-
-
+//Popup stuff to show confirmation and errors
 const popup = document.getElementById("popup");
 const popupTitle = document.getElementById("popupTitle");
 const popupMessage = document.getElementById("popupMessage");
@@ -128,15 +149,35 @@ function showPopup(title, message, isError) {
 
 document.getElementById("popupClose").addEventListener("click", () => popup.close());
 
-bookButton.addEventListener("click", function () {
-    if (selectedTime === null) {
+bookButton.addEventListener("click", async function () {
+    if (selectedShowtime === null) {
         showPopup("Error", "Please select a showtime before booking.", true);
         return;
     }
 
+    const seats = [...selectedSeats]; // copy, because redrawing the grid clears selectedSeats
+    let res;
+
+    try {
+        res = await fetch("/booking/" + currentMovie._id + "/book", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ datetime: selectedShowtime.datetime, seats: seats })
+        });
+    } catch (err) {
+        showPopup("Error", "Could not reach the server. Please try again.", true);
+        return;
+    }
+
+    // Mark the seats as taken on the page too, then redraw the grid
+    selectedShowtime.takenSeats.push(...seats);
+    renderSeats(selectedShowtime.takenSeats);
+
+    const time = new Date(selectedShowtime.datetime)
+        .toLocaleString([], { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
     showPopup(
         "Booking Confirmed!",
-        "Time: " + selectedTime + "\nSeats: " + selectedSeats.join(", "),
+        "Movie: " + currentMovie.title + "\nTime: " + time + "\nSeats: " + seats.join(", "),
         false
     );
 });
