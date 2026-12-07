@@ -5,6 +5,7 @@ const path = require("path");
 // Renamed for consistency 
 const bookingRouter = require("./routes/booking");
 const userRouter = require("./routes/user");
+const catalogRouter = require("./routes/catalog");
 
 const app = express();
 const client = new MongoClient("mongodb://localhost:27017");
@@ -22,26 +23,25 @@ app.get("/", (req, res) => {
     res.sendFile(path.join(__dirname, "routes", "home.html"));
 });
 
+app.get("/catalog", (req, res) => {
+    res.sendFile(path.join(__dirname, "routes", "catalog.html"));
+})
+
 app.use("/user", userRouter);
 app.use("/booking", bookingRouter); 
-
-function today(hour, minute) {
-    const date = new Date();
-    date.setHours(hour, minute, 0, 0);
-    return date;
-}
+app.use("/catalog", catalogRouter)
 
 // Christopher's test movie!
 const TEST_MOVIE_ID = new ObjectId("000000000000000000000001");
 
 const testMovie = {
     _id: TEST_MOVIE_ID,
-    title: "Test Movie",
-    description: "A movie for testing the booking page.",
-    image: "", 
+    title: "Avengers Doomsday",
+    description: "Heroes from three different worlds must unite when they're thrust together to confront a catastrophic danger that could destroy everything they know.",
+    image: "doomsday.jpg", 
     showtimes: [
-        { datetime: today(11, 5), takenSeats: ["A3", "A4", "C6", "D1", "D2"] },
-        { datetime: today(12, 30), takenSeats: ["F7", "F8", "H5"] }
+        { datetime: new Date(2026,11,11,12,30,0), takenSeats: ["A3", "A4", "C6", "D1", "D2"] },
+        { datetime: new Date(2026,11,11,15,30,0), takenSeats: ["F7", "F8", "H5"] }
     ]
 };
 
