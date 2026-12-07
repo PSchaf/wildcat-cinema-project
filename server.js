@@ -18,18 +18,21 @@ app.get("/booking", (req, res) => {
     res.sendFile(path.join(__dirname, "routes", "booking.html"));
 });
 
+app.get("/", (req, res) => {
+    res.sendFile(path.join(__dirname, "routes", "home.html"));
+});
+
 app.use("/user", userRouter);
 app.use("/booking", bookingRouter); 
-
-
-// Christopher's test movie!
-const TEST_MOVIE_ID = new ObjectId("000000000000000000000001");
 
 function today(hour, minute) {
     const date = new Date();
     date.setHours(hour, minute, 0, 0);
     return date;
 }
+
+// Christopher's test movie!
+const TEST_MOVIE_ID = new ObjectId("000000000000000000000001");
 
 const testMovie = {
     _id: TEST_MOVIE_ID,

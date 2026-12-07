@@ -1,5 +1,8 @@
+/* ---------- Genral ---------- */
 body {
     background-color: lightgray;
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
 }
 
 
@@ -9,13 +12,13 @@ body {
     margin: 0 auto;
     padding: 25px;
 
-    border-left: 2px solid blue;
-    border-right: 2px solid blue;
+    border-left: 2px solid #1a1a2e;
+    border-right: 2px solid #1a1a2e;
 
     background-color: whitesmoke;
 }
 
-
+/* ---------- Booking page ---------- */
 #movie {
     display: flex;
     align-items: flex-start;
@@ -33,6 +36,7 @@ body {
     margin-top: 0;
 }
 
+/* ---------- Booking seating grid ---------- */
 
 #seating {
     margin-top: 30px;
@@ -165,4 +169,107 @@ body {
 
 #popup.error #popupTitle {
     color: red;
+}
+
+/* ---------- Header ---------- */
+#siteHeader {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    padding: 12px 30px;
+    background-color: #1a1a2e;
+}
+
+#logo {
+    color: white;
+    font-size: 22px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+#mainNav {
+    display: flex;
+    gap: 20px;
+}
+
+#mainNav a {
+    color: #ccc;
+    text-decoration: none;
+}
+
+#mainNav a:hover {
+    color: white;
+}
+
+
+#accountLinks {
+    margin-left: auto;
+    display: flex;
+    gap: 10px;
+}
+
+.loginLink,
+.signupLink {
+    padding: 6px 14px;
+    border: 2px solid blue;
+    border-radius: 6px;
+    text-decoration: none;
+}
+
+.loginLink {
+    color: white;
+}
+
+.loginLink:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.signupLink {
+    background-color: blue;
+    color: white;
+}
+
+.signupLink:hover {
+    background-color: #0000cc;
+}
+
+
+#homeContent .signupLink {
+    display: inline-block;
+    margin-top: 10px;
+}
+
+
+/* ---------- Information page ---------- */
+
+#hourTable {
+    width: 100%;
+    border-collapse: collapse; 
+    table-layout: fixed;         
+    overflow: hidden;            
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    text-align: center;
+}
+
+#hourTable th {
+    background-color: #1a1a2e;
+    color: white;
+    padding: 12px 8px;
+    font-weight: bold;
+}
+
+#hourTable td {
+    background-color: white;
+    padding: 14px 8px;
+    border-right: 1px solid #ddd;
+}
+
+#hourTable td:last-child {
+    border-right: none;
+}
+
+#hourTable td.closed {
+    background-color: #f2f2f2;
+    color: #999;
+    font-style: italic;
 }
