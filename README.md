@@ -1,7 +1,7 @@
 Wildcat Cinema is a Node.js and Express web application for browsing movie catalogs, managing user authentication, and booking seats.
 
 ## Installation
-(open your terminal and copy and paste each command)
+(open your terminal, navigate to where directory where the project is and copy and paste each command)
 
 1. Install Node.js:
 
