@@ -16,7 +16,7 @@ if (loginForm) {
 
             if (data.success) {
                 window.localStorage.setItem('username', data.username);
-                window.location.href = '/booking.html'; 
+                window.location.href = '/catalog.html'; 
             } else {
                 alert(data.error);
             }
