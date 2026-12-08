@@ -13,7 +13,7 @@ router.post("/:movieId/book", async (req, res) => {
     const { datetime, seats } = req.body;
     const movies = req.app.locals.db.collection("movies");
 
-    await movies.updateOne(
+    const result = await movies.updateOne(
         {
             _id: new ObjectId(req.params.movieId),
             showtimes: {
@@ -25,6 +25,11 @@ router.post("/:movieId/book", async (req, res) => {
         },
         { $push: { "showtimes.$.takenSeats": { $each: seats } } }
     );
+
+    // Nothing changed = a seat was already taken (or the showtime doesn't exist)
+    if (result.modifiedCount === 0) {
+        return res.status(409).json({ error: "Sorry, one or more of those seats are already taken. Please pick again." });
+    }
 
     res.json({ ok: true });
 });

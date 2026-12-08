@@ -338,3 +338,33 @@ input[type="text"]:focus,
 input[type="password"]:focus {
     border-color: #cc0033; 
 }
+
+
+/* ==================== My Bookings page ==================== */
+
+#bookings {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.bookingCard {
+    padding: 15px 20px;
+    background-color: white;
+    border-left: 5px solid blue;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.bookingCard h2 {
+    margin: 0 0 8px;
+}
+
+.bookingCard p {
+    margin: 4px 0;
+}
+
+.noBookings {
+    color: #777;
+    font-style: italic;
+}

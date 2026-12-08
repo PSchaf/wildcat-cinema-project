@@ -44,7 +44,7 @@ if (registerForm) {
 
             if (data.success) {
                 alert("Account created! Please log in.");
-                window.location.href = '/booking?movie=000000000000000000000001';
+                window.location.href = '/';
             } else {
                 alert(data.error);
             }

@@ -56,7 +56,9 @@ async function loadMovie(movieId) {
 
     document.getElementById("title").textContent = currentMovie.title;
     document.getElementById("description").textContent = currentMovie.description;
-    document.getElementById("poster").src = currentMovie.image || "film.png"; // placeholder if no poster
+    const poster = document.getElementById("poster");
+    poster.src = currentMovie.image || "film.png"; // placeholder if no poster
+    poster.onerror = () => { poster.src = "film.png"; }; // placeholder if the image file is missing
 
     const timeGrid = document.querySelector(".timeGrid");
     timeGrid.innerHTML = "";
@@ -150,6 +152,17 @@ function showPopup(title, message, isError) {
 document.getElementById("popupClose").addEventListener("click", () => popup.close());
 
 bookButton.addEventListener("click", async function () {
+    // Must be logged in to book
+    if (!window.localStorage.getItem("username")) {
+        showPopup("Please Log In", "You need to be logged in to book seats.\nYou'll be taken to the login page.", true);
+
+        // When they press OK (or Esc), go to the login page
+        popup.addEventListener("close", () => {
+            window.location.href = "/login.html";
+        }, { once: true });
+        return;
+    }
+
     if (selectedShowtime === null) {
         showPopup("Error", "Please select a showtime before booking.", true);
         return;
@@ -169,6 +182,23 @@ bookButton.addEventListener("click", async function () {
         return;
     }
 
+    if (!res.ok) {
+        // Someone else probably booked one of these seats. Reload so the grid is up to date.
+        const err = await res.json();
+        showPopup("Error", err.error, true);
+        selectedShowtime = null;
+        loadMovie(currentMovie._id);
+        return;
+    }
+
+    // Remember this booking in the browser so the "My Bookings" page can show it
+    saveBookingLocally({
+        movieId: currentMovie._id,
+        title: currentMovie.title,
+        datetime: selectedShowtime.datetime,
+        seats: seats
+    });
+
     // Mark the seats as taken on the page too, then redraw the grid
     selectedShowtime.takenSeats.push(...seats);
     renderSeats(selectedShowtime.takenSeats);
@@ -181,3 +211,15 @@ bookButton.addEventListener("click", async function () {
         false
     );
 });
+
+// Each user gets their own list in localStorage, e.g. "bookings_peter"
+// (people who aren't logged in share "bookings_guest")
+function bookingsKey() {
+    return "bookings_" + (window.localStorage.getItem("username") || "guest");
+}
+
+function saveBookingLocally(booking) {
+    const bookings = JSON.parse(window.localStorage.getItem(bookingsKey()) || "[]");
+    bookings.push(booking);
+    window.localStorage.setItem(bookingsKey(), JSON.stringify(bookings));
+}
