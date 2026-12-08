@@ -1,6 +1,7 @@
 {
   "dependencies": {
     "express": "^5.3.0",
+    "mongod": "^2.0.0",
     "mongodb": "^7.10.0"
   }
 }
