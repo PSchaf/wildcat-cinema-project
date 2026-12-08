@@ -30,7 +30,7 @@ Start the backend server from the project directory:
 
     node server.js
     
-Open your browser and navigate to http://localhost:8080/. 
+Open your browser and paste http://localhost:8080/. 
 
 Now you can register a new account, log into that account, browse the movie catalog, and book seating.
 
