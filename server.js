@@ -78,10 +78,9 @@ function randomShowtimes(releaseDate) {
     return showtimes.sort((a, b) => a.datetime - b.datetime);
 }
 
-
 const upcomingMovies = [
     {
-        _id: "000000000000000000000001",
+        _id: new ObjectId("000000000000000000000001"), 
         title: "Avengers Doomsday",
         description: "Heroes from three different worlds must unite when they're thrust together to confront a catastrophic danger that could destroy everything they know.",
         image: "doomsday.jpg",
@@ -114,9 +113,10 @@ async function start() {
     await client.connect();
     app.locals.db = client.db("cinema");
 
-    // Put every movie back to its starting state each time the server starts
-    // (the upcoming movies get new random showtimes and taken seats on every restart)
     const movies = app.locals.db.collection("movies");
+    
+    await movies.deleteMany({});
+
     for (const movie of upcomingMovies) {
         await movies.replaceOne({ _id: movie._id }, movie, { upsert: true });
     }
