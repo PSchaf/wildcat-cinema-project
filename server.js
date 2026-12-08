@@ -3,28 +3,36 @@ const { MongoClient, ObjectId } = require("mongodb");
 const path = require("path");
 
 // Renamed for consistency 
-const bookingRouter = require("./routes/booking");
-const userRouter = require("./routes/user");
-const catalogRouter = require("./routes/catalog");
+const bookingRouter = require("./booking");
+const userRouter = require("./user");
+const catalogRouter = require("./catalog");
 
 const app = express();
 const client = new MongoClient("mongodb://localhost:27017");
 
 app.use(express.json());
 
-app.use(express.static(path.join(__dirname, "routes")));
+// Everything lives in this one folder, so don't let the browser download the server-side files
+const SERVER_FILES = ["server.js", "booking.js", "catalog.js", "user.js", "package.json", "package-lock.json"];
+app.use((req, res, next) => {
+    if (SERVER_FILES.includes(path.basename(req.path))) {
+        return res.status(404).send("Not found");
+    }
+    next();
+});
+
 app.use(express.static(__dirname));
 
 app.get("/booking", (req, res) => {
-    res.sendFile(path.join(__dirname, "routes", "booking.html"));
+    res.sendFile(path.join(__dirname, "booking.html"));
 });
 
 app.get("/", (req, res) => {
-    res.sendFile(path.join(__dirname, "routes", "home.html"));
+    res.sendFile(path.join(__dirname, "home.html"));
 });
 
 app.get("/catalog", (req, res) => {
-    res.sendFile(path.join(__dirname, "routes", "catalog.html"));
+    res.sendFile(path.join(__dirname, "catalog.html"));
 })
 
 app.use("/user", userRouter);
