@@ -32,6 +32,6 @@ Now you can register a new account, log into that account, browse the movie cata
 
 ## Contributing
 
-Peter Schafer (schaferpg@arizona.edu)
-Christopher Madril (cmad175@arizona.edu)
+Peter Schafer (schaferpg@arizona.edu) |
+Christopher Madril (cmad175@arizona.edu) | 
 Yzaiah Guillen (yzaiahg@arizona.edu)
