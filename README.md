@@ -10,13 +10,14 @@ Wildcat Cinema is a Node.js and Express web application for browsing movie catal
 2. Install MongoDB Community Edition:
 
     brew tap mongodb/brew
+   
     brew install mongodb-community
 
-3. Start the MongoDB database background service:
+4. Start the MongoDB database background service:
 
     brew services start mongodb-community
 
-4. Final installation for the application:
+5. Final installation for the application:
 
     npm install express mongodb
 
